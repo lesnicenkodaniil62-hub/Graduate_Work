@@ -7,7 +7,7 @@
 
 1. Клонируйте репозиторий:
 ```
-git clone https://github.com/lesnicenkodaniil62-hub/
+git clone https://github.com/lesnicenkodaniil62-hub/Graduate_Work
 ```
 2. Установите зависимости:
 ```
