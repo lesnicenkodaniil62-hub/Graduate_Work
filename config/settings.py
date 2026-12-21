@@ -71,7 +71,7 @@ INSTALLED_APPS = [
 
     # Локальные приложения проекта (будут созданы на следующих шагах)
     # Local project apps (will be created in the next steps)
-    # 'apps.core',
+     'apps.core',
     # 'apps.users',
     # 'apps.bookings',
 ]
@@ -101,7 +101,10 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],
+        'DIRS': [
+            BASE_DIR / 'templates',  # Глобальные шаблоны / Global templates
+            BASE_DIR / 'apps' / 'core' / 'templates',  # Шаблоны приложения core / Core app templates
+        ],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [

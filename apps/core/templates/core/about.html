@@ -1,0 +1,160 @@
+<!-- ============================================ -->
+<!-- Страница "О ресторане" -->
+<!-- ============================================ -->
+<!-- "About" page -->
+<!-- ============================================ -->
+{% extends 'core/base.html' %}
+{% load static %}
+
+<!-- ============================================ -->
+<!-- Переопределение блока title -->
+<!-- ============================================ -->
+<!-- Overriding the title block -->
+<!-- ============================================ -->
+{% block title %}Теремок — О ресторане{% endblock %}
+
+<!-- ============================================ -->
+<!-- Основное содержимое страницы -->
+<!-- ============================================ -->
+<!-- Main page content -->
+<!-- ============================================ -->
+{% block content %}
+<!-- ============================================ -->
+<!-- Заголовок страницы -->
+<!-- ============================================ -->
+<!-- Page header -->
+<!-- ============================================ -->
+<section class="text-center mb-5">
+    <h1 class="display-4 fw-bold" style="color: var(--primary-color);">О ресторане «Теремок»</h1>
+    <p class="lead" style="color: var(--secondary-color);">
+        Место, где оживают традиции русской домашней кухни
+    </p>
+</section>
+
+<!-- ============================================ -->
+<!-- История ресторана -->
+<!-- ============================================ -->
+<!-- Restaurant history -->
+<!-- ============================================ -->
+<section class="mb-5">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h2 style="color: var(--primary-color);">Наша история</h2>
+            <p>
+                Ресторан «Теремок» был основан в 2010 году с простой, но важной идеей:
+                возродить лучшие традиции русской домашней кухни и сделать их доступными каждому.
+                Мы начинали как маленькое семейное кафе, где готовили по рецептам, передающимся
+                из поколения в поколение.
+            </p>
+            <p>
+                Сегодня «Теремок» — это уютное пространство, где каждый гость может почувствовать
+                тепло родного дома, насладиться аутентичными блюдами и провести время в кругу
+                близких в атмосфере настоящего русского гостеприимства.
+            </p>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm" style="background-color: var(--bg-dark); color: var(--text-light);">
+                <div class="card-body text-center">
+                    <h3 style="color: var(--accent-color);">🏰 2010</h3>
+                    <p>Год основания ресторана</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- Миссия и ценности -->
+<!-- ============================================ -->
+<!-- Mission and values -->
+<!-- ============================================ -->
+<section class="mb-5">
+    <h2 class="text-center mb-4" style="color: var(--primary-color);">Наша миссия</h2>
+    <div class="card shadow-sm" style="background-color: var(--bg-light); border-left: 5px solid var(--accent-color);">
+        <div class="card-body">
+            <p class="lead text-center" style="color: var(--text-dark);">
+                Возрождать и бережно хранить лучшие традиции русской домашней кухни,
+                объединяя тепло семейных ценностей и аутентичные рецепты с современным комфортом.
+                Мы создаём пространство, где каждый гость чувствует себя желанным членом семьи,
+                а каждое блюдо напоминает о родном доме, поданном с безупречным сервисом.
+            </p>
+        </div>
+    </div>
+
+    <div class="row mt-4 g-3">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm text-center">
+                <div class="card-body">
+                    <h4 style="color: var(--secondary-color);">🌾 Качество</h4>
+                    <p>Только свежие, натуральные продукты от проверенных поставщиков</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm text-center">
+                <div class="card-body">
+                    <h4 style="color: var(--secondary-color);">❤️ Традиции</h4>
+                    <p>Бережное сохранение рецептов и традиций русской кухни</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm text-center">
+                <div class="card-body">
+                    <h4 style="color: var(--secondary-color);">👨‍👩‍👧‍👦 Семья</h4>
+                    <p>Каждый гость — часть нашей большой ресторанной семьи</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- Наша команда -->
+<!-- ============================================ -->
+<!-- Our team -->
+<!-- ============================================ -->
+<section class="mb-5">
+    <h2 class="text-center mb-4" style="color: var(--primary-color);">Наша команда</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm text-center">
+                <div class="card-body">
+                    <h4 style="color: var(--secondary-color);">Иван Петров</h4>
+                    <p class="text-muted">Шеф-повар</p>
+                    <p>Мастер русской кухни с 15-летним опытом. Хранитель семейных рецептов.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm text-center">
+                <div class="card-body">
+                    <h4 style="color: var(--secondary-color);">Мария Сидорова</h4>
+                    <p class="text-muted">Управляющая</p>
+                    <p>Создаёт атмосферу уюта и заботится о комфорте каждого гостя.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm text-center">
+                <div class="card-body">
+                    <h4 style="color: var(--secondary-color);">Алексей Кузнецов</h4>
+                    <p class="text-muted">Администратор</p>
+                    <p>Организует банкеты и следит за безупречным сервисом.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- Призыв к действию -->
+<!-- ============================================ -->
+<!-- Call to action -->
+<!-- ============================================ -->
+<section class="text-center py-4" style="background-color: var(--bg-dark); color: var(--text-light); border-radius: 10px;">
+    <h3 style="color: var(--accent-color);">Приходите к нам в гости!</h3>
+    <p class="mb-3">Забронируйте столик и убедитесь сами в нашем гостеприимстве</p>
+    <a href="#" class="btn btn-primary btn-lg">Забронировать столик</a>
+</section>
+{% endblock %}

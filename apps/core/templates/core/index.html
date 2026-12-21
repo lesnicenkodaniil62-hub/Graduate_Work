@@ -1,0 +1,84 @@
+<!-- ============================================ -->
+<!-- Главная страница ресторана "Теремок" -->
+<!-- ============================================ -->
+<!-- Home page of the "Teremok" restaurant -->
+<!-- ============================================ -->
+{% extends 'core/base.html' %}
+{% load static %}
+
+<!-- ============================================ -->
+<!-- Переопределение блока title -->
+<!-- ============================================ -->
+<!-- Overriding the title block -->
+<!-- ============================================ -->
+{% block title %}Теремок — Главная{% endblock %}
+
+<!-- ============================================ -->
+<!-- Основное содержимое страницы -->
+<!-- ============================================ -->
+<!-- Main page content -->
+<!-- ============================================ -->
+{% block content %}
+<!-- ============================================ -->
+<!-- Приветственный блок (Hero section) -->
+<!-- ============================================ -->
+<!-- Hero section -->
+<!-- ============================================ -->
+<section class="text-center py-5" style="background-color: var(--bg-dark); color: var(--text-light); border-radius: 10px;">
+    <div class="container">
+        <h1 class="display-4 fw-bold" style="color: var(--accent-color);">Добро пожаловать в «Теремок»!</h1>
+        <p class="lead mt-3">
+            Уютный ресторан русской домашней кухни, где каждое блюдо — это история,
+            а каждый гость — часть нашей большой семьи.
+        </p>
+        <a href="#" class="btn btn-primary btn-lg mt-4">Забронировать столик</a>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- Блок с услугами -->
+<!-- ============================================ -->
+<!-- Services section -->
+<!-- ============================================ -->
+<section class="my-5">
+    <h2 class="text-center mb-4" style="color: var(--primary-color);">Наши услуги</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <h3 class="card-title" style="color: var(--secondary-color);">🍲 Домашняя кухня</h3>
+                    <p class="card-text">Традиционные русские блюда, приготовленные по семейным рецептам.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <h3 class="card-title" style="color: var(--secondary-color);">🎉 Банкеты</h3>
+                    <p class="card-text">Организация торжеств и семейных праздников в уютной атмосфере.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <h3 class="card-title" style="color: var(--secondary-color);">📦 Доставка</h3>
+                    <p class="card-text">Доставим любимые блюда прямо к вашему столу.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- Контактная информация -->
+<!-- ============================================ -->
+<!-- Contact information -->
+<!-- ============================================ -->
+<section class="my-5 text-center">
+    <h2 class="mb-4" style="color: var(--primary-color);">Контакты</h2>
+    <p><strong>Адрес:</strong> г. Москва, ул. Пушкина, д. 10</p>
+    <p><strong>Телефон:</strong> +7 (495) 123-45-67</p>
+    <p><strong>Email:</strong> info@teremok.ru</p>
+</section>
+{% endblock %}
