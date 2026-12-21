@@ -4,14 +4,15 @@
 # URL routes for the core application
 # ============================================
 from django.urls import path
-from .views import IndexView, AboutView
+
+from .views import AboutView, IndexView
 
 # ============================================
 # Пространство имён для URL приложения
 # ============================================
 # Namespace for the application URLs
 # ============================================
-app_name = 'core'
+app_name = "core"
 
 # ============================================
 # Список маршрутов
@@ -20,8 +21,7 @@ app_name = 'core'
 # ============================================
 urlpatterns = [
     # Главная страница / Home page
-    path('', IndexView.as_view(), name='index'),
-
+    path("", IndexView.as_view(), name="index"),
     # Страница "О ресторане" / "About" page
-    path('about/', AboutView.as_view(), name='about'),
+    path("about/", AboutView.as_view(), name="about"),
 ]

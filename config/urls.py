@@ -19,22 +19,30 @@ Including another URLconf
 # ============================================
 # Root URL routes of the project
 # ============================================
-from django.contrib import admin
-from django.urls import path, include
+from typing import Union
+
 from django.conf import settings
 from django.conf.urls.static import static
+from django.contrib import admin
+from django.urls import URLPattern, URLResolver, include, path
+
+# ============================================
+# Тип для списка маршрутов (поддерживает оба типа паттернов)
+# ============================================
+# Type for the routes list (supports both pattern types)
+# ============================================
+URLType = Union[URLPattern, URLResolver]
 
 # ============================================
 # Список корневых маршрутов
 # ============================================
 # List of root routes
 # ============================================
-urlpatterns = [
+urlpatterns: list[URLType] = [
     # Админ-панель Django / Django admin panel
-    path('admin/', admin.site.urls),
-
+    path("admin/", admin.site.urls),
     # Маршруты приложения core / Core application routes
-    path('', include('apps.core.urls')),
+    path("", include("apps.core.urls")),
 ]
 
 # ============================================
