@@ -14,9 +14,42 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.contrib import admin
-from django.urls import path
+# ============================================
+# Корневые маршруты (URLs) проекта
+# ============================================
+# Root URL routes of the project
+# ============================================
+from typing import Union
 
-urlpatterns = [
+from django.conf import settings
+from django.conf.urls.static import static
+from django.contrib import admin
+from django.urls import URLPattern, URLResolver, include, path
+
+# ============================================
+# Тип для списка маршрутов (поддерживает оба типа паттернов)
+# ============================================
+# Type for the routes list (supports both pattern types)
+# ============================================
+URLType = Union[URLPattern, URLResolver]
+
+# ============================================
+# Список корневых маршрутов
+# ============================================
+# List of root routes
+# ============================================
+urlpatterns: list[URLType] = [
+    # Админ-панель Django / Django admin panel
     path("admin/", admin.site.urls),
+    # Маршруты приложения core / Core application routes
+    path("", include("apps.core.urls")),
 ]
+
+# ============================================
+# Подключение статических и медиа файлов в режиме разработки
+# ============================================
+# Serving static and media files in development mode
+# ============================================
+if settings.DEBUG:
+    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATICFILES_DIRS[0])
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
