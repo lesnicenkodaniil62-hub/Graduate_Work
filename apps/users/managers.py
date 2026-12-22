@@ -3,7 +3,17 @@
 # ============================================
 # Custom user model manager
 # ============================================
+from typing import TYPE_CHECKING, Any
+
 from django.contrib.auth.models import BaseUserManager
+
+# ============================================
+# Решение проблемы циклического импорта
+# ============================================
+# Solving the circular import problem
+# ============================================
+if TYPE_CHECKING:
+    from .models import CustomUser
 
 
 # ============================================
@@ -11,7 +21,7 @@ from django.contrib.auth.models import BaseUserManager
 # ============================================
 # Custom user manager
 # ============================================
-class CustomUserManager(BaseUserManager):
+class CustomUserManager(BaseUserManager["CustomUser"]):
     """
     Кастомный менеджер для модели CustomUser.
     Custom manager for the CustomUser model.
@@ -26,8 +36,8 @@ class CustomUserManager(BaseUserManager):
         self,
         email: str,
         password: str | None = None,
-        **extra_fields,
-    ):
+        **extra_fields: Any,
+    ) -> "CustomUser":
         """
         Создание и сохранение обычного пользователя с email.
         Create and save a regular user with an email.
@@ -50,8 +60,8 @@ class CustomUserManager(BaseUserManager):
         self,
         email: str,
         password: str | None = None,
-        **extra_fields,
-    ):
+        **extra_fields: Any,
+    ) -> "CustomUser":
         """
         Создание и сохранение суперпользователя.
         Create and save a superuser.

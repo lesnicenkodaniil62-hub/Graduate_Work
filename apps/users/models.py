@@ -40,7 +40,7 @@ class CustomUser(AbstractUser):
     # ============================================
     # Override username (use email instead)
     # ============================================
-    username = None
+    username = None  # type: ignore[assignment]
     email = models.EmailField(
         unique=True,
         verbose_name="Email",
@@ -83,7 +83,7 @@ class CustomUser(AbstractUser):
     # ============================================
     # Настройка менеджера / Manager setup
     # ============================================
-    objects = CustomUserManager()
+    objects = CustomUserManager()  # type: ignore[misc, assignment]
 
     # ============================================
     # Поля для аутентификации / Authentication fields

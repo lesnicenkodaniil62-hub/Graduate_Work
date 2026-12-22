@@ -3,6 +3,8 @@
 # ============================================
 # Views for the users application
 # ============================================
+from typing import cast
+
 from django.contrib import messages
 from django.contrib.auth import login, logout
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -11,6 +13,7 @@ from django.urls import reverse_lazy
 from django.views.generic import CreateView, TemplateView, UpdateView
 
 from .forms import UserLoginForm, UserProfileForm, UserRegistrationForm
+from .models import CustomUser
 
 
 # ============================================
@@ -59,7 +62,7 @@ def user_login_view(request):
     if request.method == "POST":
         form = UserLoginForm(request, data=request.POST)
         if form.is_valid():
-            user = form.get_user()
+            user = cast(CustomUser, form.get_user())
             login(request, user)
             messages.success(request, f"Добро пожаловать, {user.first_name}!")
             return redirect("users:profile")

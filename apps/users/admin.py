@@ -21,7 +21,7 @@ class CustomUserAdmin(UserAdmin):
     Settings for displaying the custom user model in the admin panel.
     """
 
-    model = CustomUser
+    model = CustomUser  # type: ignore[assignment]
     list_display = ("email", "first_name", "last_name", "role", "is_active", "created_at")
     list_filter = ("role", "is_active", "is_staff", "created_at")
     search_fields = ("email", "first_name", "last_name", "phone")
