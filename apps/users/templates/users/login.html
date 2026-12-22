@@ -1,0 +1,98 @@
+<!-- ============================================ -->
+<!-- Страница входа -->
+<!-- ============================================ -->
+<!-- Login page -->
+<!-- ============================================ -->
+{% extends 'core/base.html' %}
+{% load static %}
+
+<!-- ============================================ -->
+<!-- Переопределение блока title -->
+<!-- ============================================ -->
+<!-- Overriding the title block -->
+<!-- ============================================ -->
+{% block title %}Теремок — Вход{% endblock %}
+
+<!-- ============================================ -->
+<!-- Основное содержимое страницы -->
+<!-- ============================================ -->
+<!-- Main page content -->
+<!-- ============================================ -->
+{% block content %}
+<section class="my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="text-center mb-4" style="color: var(--primary-color);">Вход в систему</h2>
+
+                    <!-- ============================================ -->
+                    <!-- Сообщения Django -->
+                    <!-- ============================================ -->
+                    <!-- Django messages -->
+                    <!-- ============================================ -->
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <!-- ============================================ -->
+                    <!-- Форма входа -->
+                    <!-- ============================================ -->
+                    <!-- Login form -->
+                    <!-- ============================================ -->
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label for="{{ form.username.id_for_label }}" class="form-label">
+                                {{ form.username.label }} <span class="text-danger">*</span>
+                            </label>
+                            {{ form.username }}
+                            {% if form.username.errors %}
+                                <div class="text-danger small">{{ form.username.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Пароль -->
+                        <div class="mb-3">
+                            <label for="{{ form.password.id_for_label }}" class="form-label">
+                                {{ form.password.label }} <span class="text-danger">*</span>
+                            </label>
+                            {{ form.password }}
+                            {% if form.password.errors %}
+                                <div class="text-danger small">{{ form.password.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Ошибки формы -->
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {% for error in form.non_field_errors %}
+                                    <p class="mb-0">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+                        <button type="submit" class="btn btn-primary w-100">Войти</button>
+                    </form>
+
+                    <!-- ============================================ -->
+                    <!-- Ссылка на регистрацию -->
+                    <!-- ============================================ -->
+                    <!-- Link to registration -->
+                    <!-- ============================================ -->
+                    <p class="text-center mt-3 mb-0">
+                        Нет аккаунта? <a href="{% url 'users:register' %}" style="color: var(--accent-color);">Зарегистрироваться</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
