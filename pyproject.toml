@@ -47,14 +47,33 @@ disallow_untyped_defs = false
 warn_return_any = false
 warn_unused_configs = true
 check_untyped_defs = true
-exclude = ["venv", ".venv", "migrations"]
+exclude = [
+    "venv",
+    ".venv",
+    "migrations",
+    "tests.py"
+]
 
-[[tool.mypy.overrides]]
-module = ["users.models", "bookings.models", "core.models"]
-ignore_errors = false
-
+# ============================================
+# django-stubs — плагин типизации Django
+# ============================================
+# django-stubs — Django typing plugin
+# ============================================
 [tool.django-stubs]
 django_settings_module = "config.settings"
+
+# ============================================
+# Строгая проверка типов для моделей наших приложений
+# ============================================
+# Strict type checking for our application models
+# ============================================
+[[tool.mypy.overrides]]
+module = [
+    "apps.core.models",
+    "apps.users.models",
+    "apps.bookings.models"
+]
+ignore_errors = false
 
 # ============================================
 # pytest — запуск тестов

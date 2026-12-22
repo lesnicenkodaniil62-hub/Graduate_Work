@@ -43,6 +43,8 @@ urlpatterns: list[URLType] = [
     path("admin/", admin.site.urls),
     # Маршруты приложения core / Core application routes
     path("", include("apps.core.urls")),
+    # Маршруты приложения users / Users application routes
+    path("users/", include("apps.users.urls")),
 ]
 
 # ============================================

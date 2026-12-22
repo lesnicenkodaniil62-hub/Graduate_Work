@@ -71,8 +71,8 @@ INSTALLED_APPS = [
     # Локальные приложения проекта (будут созданы на следующих шагах)
     # Local project apps (will be created in the next steps)
     "apps.core",
-    # 'apps.users',
-    # 'apps.bookings',
+    "apps.users",
+    # "apps.bookings",
 ]
 
 # ============================================
@@ -227,3 +227,9 @@ CELERY_RESULT_SERIALIZER = "json"
 CELERY_TIMEZONE = TIME_ZONE
 # Для Windows обязательно указываем пул eventlet при запуске воркера:
 # celery -A config worker -P eventlet -l info
+# ============================================
+# Настройки кастомной модели пользователя
+# ============================================
+# Custom user model settings
+# ============================================
+AUTH_USER_MODEL = "users.CustomUser"
