@@ -79,13 +79,14 @@
                         </div>
                     </div>
 
-                    <!-- ============================================ -->
+                                        <!-- ============================================ -->
                     <!-- Кнопки действий -->
                     <!-- ============================================ -->
                     <!-- Action buttons -->
                     <!-- ============================================ -->
                     <div class="text-center mt-4">
                         <a href="{% url 'users:profile_edit' %}" class="btn btn-primary me-2">Редактировать профиль</a>
+                        <a href="{% url 'bookings:my_bookings' %}" class="btn btn-info me-2" style="color: white;">Мои бронирования</a>
                         <a href="{% url 'users:logout' %}" class="btn btn-outline-danger">Выйти</a>
                     </div>
                 </div>

@@ -72,7 +72,7 @@ INSTALLED_APPS = [
     # Local project apps (will be created in the next steps)
     "apps.core",
     "apps.users",
-    # "apps.bookings",
+    "apps.bookings",
 ]
 
 # ============================================

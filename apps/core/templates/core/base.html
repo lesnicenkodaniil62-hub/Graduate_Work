@@ -133,7 +133,7 @@
                         <a class="nav-link" href="{% url 'core:about' %}">О ресторане</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Бронирование</a>
+                        <a class="nav-link" href="{% url 'bookings:booking_hall' %}">Бронирование</a>
                     </li>
 
                     <!-- ============================================ -->
@@ -195,6 +195,13 @@
     <!-- Bootstrap JS connection -->
     <!-- ============================================ -->
     <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+
+    <!-- ============================================ -->
+    <!-- Подключение маски для телефона -->
+    <!-- ============================================ -->
+    <!-- Phone mask connection -->
+    <!-- ============================================ -->
+    <script src="{% static 'js/phone-mask.js' %}"></script>
 
     {% block extra_js %}{% endblock %}
 </body>

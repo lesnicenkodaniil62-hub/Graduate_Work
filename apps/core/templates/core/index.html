@@ -31,7 +31,7 @@
             Уютный ресторан русской домашней кухни, где каждое блюдо — это история,
             а каждый гость — часть нашей большой семьи.
         </p>
-        <a href="#" class="btn btn-primary btn-lg mt-4">Забронировать столик</a>
+        <a href="{% url 'bookings:booking_hall' %}" class="btn btn-primary btn-lg mt-4">Забронировать столик</a>
     </div>
 </section>
 
@@ -137,9 +137,12 @@
 
                         <div class="mb-3">
                             <label for="{{ feedback_form.phone.id_for_label }}" class="form-label">
-                                {{ feedback_form.phone.label }}
+                                {{ feedback_form.phone.label }} <span class="text-danger">*</span>
                             </label>
                             {{ feedback_form.phone }}
+                            {% if feedback_form.phone.help_text %}
+                                <small class="form-text text-muted">{{ feedback_form.phone.help_text }}</small>
+                            {% endif %}
                             {% if feedback_form.phone.errors %}
                                 <div class="text-danger small">{{ feedback_form.phone.errors }}</div>
                             {% endif %}
