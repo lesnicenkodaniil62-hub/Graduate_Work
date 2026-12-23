@@ -46,7 +46,7 @@ urlpatterns: list[URLType] = [
     # Маршруты приложения users / Users application routes
     path("users/", include("apps.users.urls")),
     # Маршруты приложения bookings / Bookings application routes
-    path("bookings/", include("apps.bookings.urls")),
+    path('bookings/', include('apps.bookings.urls')),
 ]
 
 # ============================================
