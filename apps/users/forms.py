@@ -6,6 +6,8 @@
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 
+from apps.core.validators import validate_russian_phone
+
 from .models import CustomUser
 
 
@@ -19,6 +21,25 @@ class UserRegistrationForm(UserCreationForm):
     Форма для регистрации нового пользователя.
     Form for registering a new user.
     """
+
+    # ============================================
+    # Переопределение поля phone: маска + валидатор
+    # ============================================
+    # Override phone field: mask + validator
+    # ============================================
+    phone = forms.CharField(
+        max_length=20,
+        required=False,
+        validators=[validate_russian_phone],
+        widget=forms.TextInput(
+            attrs={
+                "class": "form-control phone-mask",
+                "placeholder": "+7 (___) ___-__-__",
+            }
+        ),
+        label="Телефон",
+        help_text="Формат: +7 (XXX) XXX-XX-XX / Format: +7 (XXX) XXX-XX-XX",
+    )
 
     # ============================================
     # Метаданные формы / Form metadata
@@ -45,12 +66,6 @@ class UserRegistrationForm(UserCreationForm):
                     "placeholder": "Иванов",
                 }
             ),
-            "phone": forms.TextInput(
-                attrs={
-                    "class": "form-control",
-                    "placeholder": "+7 (___) ___-__-__",
-                }
-            ),
             "password1": forms.PasswordInput(
                 attrs={
                     "class": "form-control",
@@ -68,7 +83,6 @@ class UserRegistrationForm(UserCreationForm):
             "email": "Email",
             "first_name": "Имя",
             "last_name": "Фамилия",
-            "phone": "Телефон",
             "password1": "Пароль",
             "password2": "Подтверждение пароля",
         }
@@ -120,6 +134,25 @@ class UserProfileForm(forms.ModelForm):
     """
 
     # ============================================
+    # Переопределение поля phone: маска + валидатор
+    # ============================================
+    # Override phone field: mask + validator
+    # ============================================
+    phone = forms.CharField(
+        max_length=20,
+        required=False,
+        validators=[validate_russian_phone],
+        widget=forms.TextInput(
+            attrs={
+                "class": "form-control phone-mask",
+                "placeholder": "+7 (___) ___-__-__",
+            }
+        ),
+        label="Телефон",
+        help_text="Формат: +7 (XXX) XXX-XX-XX / Format: +7 (XXX) XXX-XX-XX",
+    )
+
+    # ============================================
     # Метаданные формы / Form metadata
     # ============================================
     class Meta:
@@ -138,12 +171,6 @@ class UserProfileForm(forms.ModelForm):
                     "placeholder": "Иванов",
                 }
             ),
-            "phone": forms.TextInput(
-                attrs={
-                    "class": "form-control",
-                    "placeholder": "+7 (___) ___-__-__",
-                }
-            ),
             "avatar": forms.ClearableFileInput(
                 attrs={
                     "class": "form-control",
@@ -153,6 +180,5 @@ class UserProfileForm(forms.ModelForm):
         labels = {
             "first_name": "Имя",
             "last_name": "Фамилия",
-            "phone": "Телефон",
             "avatar": "Аватар",
         }

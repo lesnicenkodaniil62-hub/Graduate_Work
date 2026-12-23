@@ -6,6 +6,7 @@
 from django import forms
 
 from .models import Feedback
+from .validators import validate_russian_phone
 
 
 # ============================================
@@ -18,6 +19,25 @@ class FeedbackForm(forms.ModelForm):
     Форма для отправки сообщений обратной связи.
     Form for submitting feedback messages.
     """
+
+    # ============================================
+    # Переопределение поля phone: обязательное + маска + валидатор
+    # ============================================
+    # Override phone field: required + mask + validator
+    # ============================================
+    phone = forms.CharField(
+        max_length=20,
+        required=True,
+        validators=[validate_russian_phone],
+        widget=forms.TextInput(
+            attrs={
+                "class": "form-control phone-mask",
+                "placeholder": "+7 (___) ___-__-__",
+            }
+        ),
+        label="Телефон",
+        help_text="Формат: +7 (XXX) XXX-XX-XX / Format: +7 (XXX) XXX-XX-XX",
+    )
 
     # ============================================
     # Метаданные формы / Form metadata
@@ -38,12 +58,6 @@ class FeedbackForm(forms.ModelForm):
                     "placeholder": "your@email.com",
                 }
             ),
-            "phone": forms.TextInput(
-                attrs={
-                    "class": "form-control",
-                    "placeholder": "+7 (___) ___-__-__",
-                }
-            ),
             "message": forms.Textarea(
                 attrs={
                     "class": "form-control",
@@ -55,6 +69,5 @@ class FeedbackForm(forms.ModelForm):
         labels = {
             "name": "Имя",
             "email": "Email",
-            "phone": "Телефон",
             "message": "Сообщение",
         }

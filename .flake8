@@ -1,4 +1,19 @@
+# ============================================
+# Конфигурация flake8
+# ============================================
+# flake8 configuration
+# ============================================
 [flake8]
 max-line-length = 119
-ignore = E402, E251, E203
-exclude = .git, .venv, __pycache__, */migrations/*, venv
+exclude =
+    migrations,
+    venv,
+    .venv,
+    __pycache__,
+    .git,
+    # Исключаем tests.py до ветки feature_tests
+    # Exclude tests.py until feature_tests branch
+    */tests.py
+extend-ignore =
+    E203,
+    W503
