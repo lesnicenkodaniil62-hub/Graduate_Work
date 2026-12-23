@@ -149,7 +149,7 @@ class Booking(models.Model):
         ]
 
     def __str__(self) -> str:
-        return f"Бронь: {self.table.name} на {self.date} {self.start_time} ({self.user.email})"
+        return f"Бронь: {self.table.name} на {self.date} {self.start_time} " f"({self.user.email})"
 
     # ============================================
     # Валидация модели (Защита от овербукинга)
@@ -168,7 +168,10 @@ class Booking(models.Model):
         if self.guests_count > self.table.capacity:
             raise ValidationError(
                 {
-                    "guests_count": f"Количество гостей ({self.guests_count}) превышает вместимость стола ({self.table.capacity})."
+                    "guests_count": (
+                        f"Количество гостей ({self.guests_count}) превышает "
+                        f"вместимость стола ({self.table.capacity})."
+                    )
                 }
             )
 
@@ -177,7 +180,7 @@ class Booking(models.Model):
         if self.end_time <= self.start_time:
             raise ValidationError({"end_time": "Время окончания должно быть позже времени начала."})
 
-        # 3. Проверка: отсутствие пересечений с другими активными бронями (Овербукинг)
+        # 3. Проверка: отсутствие пересечений с другими активными бронями
         # Check: no overlaps with other active bookings (Overbooking)
         overlapping_bookings = Booking.objects.filter(
             table=self.table, date=self.date, status__in=[BookingStatus.PENDING, BookingStatus.CONFIRMED]
@@ -187,10 +190,11 @@ class Booking(models.Model):
         # Interval overlap logic: (StartA <= EndB) and (EndA >= StartB)
         for booking in overlapping_bookings:
             if self.start_time < booking.end_time and self.end_time > booking.start_time:
-                raise ValidationError(
+                error_message = (
                     f"Стол {self.table.name} уже забронирован на это время "
                     f"({booking.start_time} - {booking.end_time})."
                 )
+                raise ValidationError(error_message)
 
     def save(self, *args, **kwargs) -> None:
         """

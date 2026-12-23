@@ -103,10 +103,15 @@ class BookingCreateView(LoginRequiredMixin, CreateView):
         """
         form.instance.user = self.request.user
         response = super().form_valid(form)
-        messages.success(
-            self.request,
-            f"Бронирование создано! Стол {self.object.table.name} на {self.object.date} в {self.object.start_time}.",
-        )
+
+        # self.object гарантированно не None после вызова super().form_valid()
+        # self.object is guaranteed to be not None after super().form_valid()
+        booking = self.object
+        if booking is not None:
+            messages.success(
+                self.request,
+                f"Бронирование создано! Стол {booking.table.name} " f"на {booking.date} в {booking.start_time}.",
+            )
         return response
 
     def form_invalid(self, form):
