@@ -5,7 +5,14 @@
 # ============================================
 from django.urls import path
 
-from .views import BookingCreateView, BookingHallView, BookingSuccessView, get_booked_slots_api
+from .views import (
+    BookingCancelView,
+    BookingCreateView,
+    BookingHallView,
+    BookingSuccessView,
+    UserBookingsView,
+    get_booked_slots_api,
+)
 
 # ============================================
 # Пространство имён для URL приложения
@@ -28,4 +35,8 @@ urlpatterns = [
     path("success/", BookingSuccessView.as_view(), name="booking_success"),
     # API: получение занятых слотов / API: get booked slots
     path("api/booked-slots/", get_booked_slots_api, name="api_booked_slots"),
+    # Мои бронирования / My bookings
+    path("my-bookings/", UserBookingsView.as_view(), name="my_bookings"),
+    # Отмена бронирования / Cancel booking
+    path("cancel/<int:pk>/", BookingCancelView.as_view(), name="cancel_booking"),
 ]

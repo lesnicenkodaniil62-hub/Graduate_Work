@@ -4,13 +4,17 @@
 # Views for the bookings application
 # ============================================
 from datetime import datetime
+from typing import cast
 
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import JsonResponse
+from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.utils import timezone
-from django.views.generic import CreateView, TemplateView
+from django.views.generic import CreateView, ListView, TemplateView, View
+
+from apps.users.models import CustomUser
 
 from .forms import BookingForm
 from .models import Booking, BookingStatus, Table
@@ -136,3 +140,66 @@ class BookingSuccessView(LoginRequiredMixin, TemplateView):
 
     template_name = "bookings/booking_success.html"
     login_url = "users:login"
+
+
+# ============================================
+# Список бронирований пользователя
+# ============================================
+# User bookings list
+# ============================================
+class UserBookingsView(LoginRequiredMixin, ListView):
+    """
+    Представление для просмотра списка бронирований пользователя.
+    View for viewing the user's list of bookings.
+    """
+
+    model = Booking
+    template_name = "bookings/my_bookings.html"
+    context_object_name = "bookings"
+    login_url = "users:login"
+
+    def get_queryset(self):
+        """
+        Возвращает только бронирования текущего пользователя, отсортированные по дате.
+        Returns only the current user's bookings, sorted by date.
+        """
+        # Явное приведение типа: LoginRequiredMixin гарантирует аутентификацию
+        # Explicit type casting: LoginRequiredMixin guarantees authentication
+        user = cast(CustomUser, self.request.user)
+        return Booking.objects.filter(user=user).order_by("-date", "-start_time")
+
+
+# ============================================
+# Отмена бронирования
+# ============================================
+# Booking cancellation
+# ============================================
+class BookingCancelView(LoginRequiredMixin, View):
+    """
+    Представление для отмены бронирования пользователем.
+    View for canceling a booking by the user.
+    """
+
+    login_url = "users:login"
+
+    def post(self, request, pk: int):
+        """
+        Обработка POST-запроса на отмену брони.
+        Handling POST request for booking cancellation.
+        """
+        # Явное приведение типа: LoginRequiredMixin гарантирует аутентификацию
+        # Explicit type casting: LoginRequiredMixin guarantees authentication
+        user = cast(CustomUser, request.user)
+
+        try:
+            booking = Booking.objects.get(pk=pk, user=user)
+            if booking.status in [BookingStatus.PENDING, BookingStatus.CONFIRMED]:
+                booking.status = BookingStatus.CANCELLED
+                booking.save()
+                messages.success(request, "Бронирование успешно отменено.")
+            else:
+                messages.error(request, "Это бронирование нельзя отменить.")
+        except Booking.DoesNotExist:
+            messages.error(request, "Бронирование не найдено.")
+
+        return redirect("bookings:my_bookings")
