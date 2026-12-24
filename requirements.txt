@@ -34,8 +34,9 @@ python-dotenv>=1.0,<2.0
 # Cache, queues and async (Windows + eventlet)
 # ============================================
 django-redis>=5.0,<6.0
-redis>=5.0,<6.0
-celery>=5.3,<6.0
+redis==5.2.1
+celery==5.3.6
+kombu==5.3.4
 eventlet>=0.33,<1.0
 
 # ============================================
