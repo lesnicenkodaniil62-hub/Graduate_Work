@@ -1,0 +1,67 @@
+<!-- ============================================ -->
+<!-- Страница формы бронирования (для отображения ошибок) -->
+<!-- ============================================ -->
+<!-- Booking form page (for displaying errors) -->
+<!-- ============================================ -->
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Теремок — Ошибка бронирования{% endblock %}
+
+{% block content %}
+<section class="my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">⚠️ Не удалось создать бронирование</h4>
+                </div>
+                <div class="card-body">
+                    <!-- ============================================ -->
+                    <!-- Сообщения Django (ошибки валидации) -->
+                    <!-- ============================================ -->
+                    <!-- Django messages (validation errors) -->
+                    <!-- ============================================ -->
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <!-- ============================================ -->
+                    <!-- Отображение ошибок формы -->
+                    <!-- ============================================ -->
+                    <!-- Displaying form errors -->
+                    <!-- ============================================ -->
+                    {% if form.errors %}
+                        <div class="alert alert-danger">
+                            <p class="mb-2"><strong>Пожалуйста, исправьте следующие ошибки:</strong></p>
+                            <ul class="mb-0">
+                                {% for field, errors in form.errors.items %}
+                                    {% for error in errors %}
+                                        <li>{{ field }}: {{ error }}</li>
+                                    {% endfor %}
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+
+                    <!-- ============================================ -->
+                    <!-- Кнопка возврата -->
+                    <!-- ============================================ -->
+                    <!-- Back button -->
+                    <!-- ============================================ -->
+                    <div class="text-center mt-4">
+                        <a href="{% url 'bookings:booking_hall' %}" class="btn btn-primary">
+                            ← Вернуться к выбору стола
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
