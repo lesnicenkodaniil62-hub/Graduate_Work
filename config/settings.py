@@ -11,9 +11,9 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 
 # ============================================
-# Импорт необходимых модулей
+# Настройки проекта Django (GraduateWork)
 # ============================================
-# Importing required modules
+# Django project settings (GraduateWork)
 # ============================================
 import os
 from pathlib import Path
@@ -25,30 +25,18 @@ from dotenv import load_dotenv
 # ============================================
 # Load environment variables
 # ============================================
-# Находим файл .env в корневой директории проекта
-# Find the .env file in the project root directory
-env_path = Path(__file__).resolve().parent.parent / ".env"
-load_dotenv(env_path)
+load_dotenv()
 
-# ============================================
-# Базовые пути проекта
-# ============================================
-# Base project paths
-# ============================================
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # ============================================
-# Настройки безопасности и ядра
+# Безопасность и ключи
 # ============================================
-# Security and core settings
+# Security and keys
 # ============================================
-SECRET_KEY = os.getenv("SECRET_KEY")
-DEBUG = os.getenv("DEBUG", "False") == "True"
-
-# Разделяем строку ALLOWED_HOSTS по запятым, убираем пробелы
-# Split ALLOWED_HOSTS string by commas, remove spaces
-allowed_hosts = os.getenv("ALLOWED_HOSTS", "")
-ALLOWED_HOSTS = [host.strip() for host in allowed_hosts.split(",") if host.strip()]
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
+DEBUG = os.getenv("DJANGO_DEBUG", "False") == "True"
+ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "localhost").split(",")
 
 # ============================================
 # Определение приложений
@@ -68,18 +56,12 @@ INSTALLED_APPS = [
     "rest_framework_simplejwt",
     "django_filters",
     "drf_yasg",
-    # Локальные приложения проекта (будут созданы на следующих шагах)
-    # Local project apps (will be created in the next steps)
+    # Локальные приложения проекта / Local project apps
     "apps.core",
     "apps.users",
     "apps.bookings",
 ]
 
-# ============================================
-# Промежуточное ПО (Middleware)
-# ============================================
-# Middleware
-# ============================================
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -101,8 +83,8 @@ TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
         "DIRS": [
-            BASE_DIR / "templates",  # Глобальные шаблоны / Global templates
-            BASE_DIR / "apps" / "core" / "templates",  # Шаблоны приложения core / Core app templates
+            BASE_DIR / "templates",
+            BASE_DIR / "apps" / "core" / "templates",
         ],
         "APP_DIRS": True,
         "OPTIONS": {
@@ -119,18 +101,18 @@ TEMPLATES = [
 WSGI_APPLICATION = "config.wsgi.application"
 
 # ============================================
-# Настройки базы данных (PostgreSQL)
+# База данных (PostgreSQL)
 # ============================================
-# Database settings (PostgreSQL)
+# Database (PostgreSQL)
 # ============================================
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": os.getenv("NAME"),
-        "USER": os.getenv("POSTGRES_USER"),
-        "PASSWORD": os.getenv("PASSWORD"),
-        "HOST": os.getenv("HOST"),
-        "PORT": os.getenv("PORT"),
+        "NAME": os.getenv("DB_NAME"),
+        "USER": os.getenv("DB_USER"),
+        "PASSWORD": os.getenv("DB_PASSWORD"),
+        "HOST": os.getenv("DB_HOST"),
+        "PORT": os.getenv("DB_PORT"),
     }
 }
 
@@ -147,9 +129,9 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 # ============================================
-# Интернационализация и локализация
+# Интернационализация
 # ============================================
-# Internationalization and localization
+# Internationalization
 # ============================================
 LANGUAGE_CODE = "ru-ru"
 TIME_ZONE = "Europe/Moscow"
@@ -162,74 +144,39 @@ USE_TZ = True
 # Static and media files
 # ============================================
 STATIC_URL = "/static/"
-STATICFILES_DIRS = [
-    BASE_DIR / "static",
-]
-
+STATICFILES_DIRS = [BASE_DIR / "static"]
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
-
-# ============================================
-# Тип поля первичного ключа по умолчанию
-# ============================================
-# Default primary key field type
-# ============================================
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# ============================================
-# Настройки кэширования (Локальный Redis)
-# ============================================
-# Caching settings (Local Redis)
-# ============================================
-CACHES = {
-    "default": {
-        "BACKEND": "django.core.cache.backends.redis.RedisCache",
-        "LOCATION": "redis://127.0.0.1:6379/1",
-    }
-}
-
-# ============================================
-# Настройки Email (Mail.ru SMTP)
-# ============================================
-# Email settings (Mail.ru SMTP)
-# ============================================
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-EMAIL_HOST = "smtp.mail.ru"
-EMAIL_PORT = 465
-EMAIL_USE_SSL = True
-EMAIL_USE_TLS = False
-EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
-EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
-DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", EMAIL_HOST_USER)
-
-# ============================================
-# Настройки Django REST Framework и JWT
-# ============================================
-# Django REST Framework and JWT settings
-# ============================================
-REST_FRAMEWORK = {
-    "DEFAULT_AUTHENTICATION_CLASSES": ("rest_framework_simplejwt.authentication.JWTAuthentication",),
-    "DEFAULT_FILTER_BACKENDS": ("django_filters.rest_framework.DjangoFilterBackend",),
-    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
-    "PAGE_SIZE": 10,
-}
-
-# ============================================
-# Настройки Celery (для Windows + eventlet)
-# ============================================
-# Celery settings (for Windows + eventlet)
-# ============================================
-CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL", "redis://127.0.0.1:6379/0")
-CELERY_RESULT_BACKEND = os.getenv("CELERY_RESULT_BACKEND", "redis://127.0.0.1:6379/0")
-CELERY_ACCEPT_CONTENT = ["json"]
-CELERY_TASK_SERIALIZER = "json"
-CELERY_RESULT_SERIALIZER = "json"
-CELERY_TIMEZONE = TIME_ZONE
-# Для Windows обязательно указываем пул eventlet при запуске воркера:
-# celery -A config worker -P eventlet -l info
 # ============================================
 # Настройки кастомной модели пользователя
 # ============================================
 # Custom user model settings
 # ============================================
 AUTH_USER_MODEL = "users.CustomUser"
+
+# ============================================
+# Настройки отправки Email (Mail.ru)
+# ============================================
+# Email sending settings (Mail.ru)
+# ============================================
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = "smtp.mail.ru"
+EMAIL_PORT = 465
+EMAIL_USE_SSL = True
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER")
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD")
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL")
+
+# ============================================
+# Настройки Celery и Redis
+# ============================================
+# Celery and Redis settings
+# ============================================
+CELERY_BROKER_URL = "redis://127.0.0.1:6379/0"
+CELERY_RESULT_BACKEND = "redis://127.0.0.1:6379/0"
+CELERY_ACCEPT_CONTENT = ["json"]
+CELERY_TASK_SERIALIZER = "json"
+CELERY_RESULT_SERIALIZER = "json"
+CELERY_TIMEZONE = TIME_ZONE

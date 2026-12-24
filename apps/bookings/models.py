@@ -175,12 +175,17 @@ class Booking(models.Model):
                 }
             )
 
-        # 2. Проверка: время окончания должно быть позже времени начала
+        # 2. Проверка: время окончания и начала не должны быть пустыми (Защита от None)
+        # Check: end time and start time must not be empty (Protection against None)
+        if not self.start_time or not self.end_time:
+            raise ValidationError("Время начала и окончания бронирования должны быть указаны.")
+
+        # 3. Проверка: время окончания должно быть позже времени начала
         # Check: end time must be after start time
         if self.end_time <= self.start_time:
             raise ValidationError({"end_time": "Время окончания должно быть позже времени начала."})
 
-        # 3. Проверка: отсутствие пересечений с другими активными бронями
+        # 4. Проверка: отсутствие пересечений с другими активными бронями
         # Check: no overlaps with other active bookings (Overbooking)
         overlapping_bookings = Booking.objects.filter(
             table=self.table, date=self.date, status__in=[BookingStatus.PENDING, BookingStatus.CONFIRMED]

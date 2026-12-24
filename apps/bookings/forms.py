@@ -7,6 +7,7 @@ from datetime import datetime, timedelta
 from typing import Any
 
 from django import forms
+from django.core.exceptions import ValidationError
 from django.utils import timezone
 
 from .models import Booking
@@ -63,11 +64,21 @@ class BookingForm(forms.ModelForm):
     )
 
     # ============================================
+    # Поле end_time: необязательное, вычисляется автоматически
+    # ============================================
+    # Field end_time: optional, calculated automatically
+    # ============================================
+    end_time = forms.TimeField(
+        required=False,
+        widget=forms.HiddenInput(),
+    )
+
+    # ============================================
     # Метаданные формы / Form metadata
     # ============================================
     class Meta:
         model = Booking
-        fields = ["table", "date", "start_time", "guests_count"]
+        fields = ["table", "date", "start_time", "end_time", "guests_count"]
         widgets = {
             "table": forms.HiddenInput(),
             "guests_count": forms.NumberInput(
@@ -83,25 +94,78 @@ class BookingForm(forms.ModelForm):
         }
 
     # ============================================
-    # Автоматический расчёт end_time (start_time + 2 часа)
+    # Автоматический расчёт end_time и проверка прошедшего времени
     # ============================================
-    # Automatic calculation of end_time (start_time + 2 hours)
+    # Automatic calculation of end_time and past time validation
     # ============================================
     def clean(self) -> dict[str, Any]:
         cleaned_data: dict[str, Any] | None = super().clean()
-
-        # Django всегда возвращает dict из clean(), но mypy этого не знает
-        # Django always returns dict from clean(), but mypy doesn't know that
         if cleaned_data is None:
             cleaned_data = {}
 
         start_time = cleaned_data.get("start_time")
+        booking_date = cleaned_data.get("date")
 
-        if start_time:
-            # Парсим время и добавляем 2 часа
-            # Parse time and add 2 hours
-            time_obj = datetime.strptime(start_time, "%H:%M").time()
-            end_time_obj = (datetime.combine(timezone.now().date(), time_obj) + timedelta(hours=2)).time()
-            cleaned_data["end_time"] = end_time_obj
+        if not start_time:
+            raise ValidationError({"start_time": "Время начала обязательно."})
+
+        if not booking_date:
+            raise ValidationError({"date": "Дата бронирования обязательна."})
+
+        # Парсим время начала
+        # Parse start time
+        time_obj = datetime.strptime(start_time, "%H:%M").time()
+
+        # ============================================
+        # Проверка 1: Дата не должна быть в прошлом
+        # ============================================
+        # Check 1: Date must not be in the past
+        # ============================================
+        today = timezone.now().date()
+        if booking_date < today:
+            raise ValidationError({"date": "Нельзя забронировать столик на прошедшую дату."})
+
+        # ============================================
+        # Проверка 2: Если дата — сегодня, время не должно быть в прошлом
+        # ============================================
+        # Check 2: If date is today, time must not be in the past
+        # ============================================
+        if booking_date == today:
+            current_time = timezone.now().time()
+            if time_obj <= current_time:
+                raise ValidationError(
+                    {
+                        "start_time": (
+                            f"Нельзя забронировать столик на прошедшее время. "
+                            f'Сейчас {current_time.strftime("%H:%M")}.'
+                        )
+                    }
+                )
+
+        # ============================================
+        # Расчёт времени окончания (start_time + 2 часа)
+        # ============================================
+        # Calculation of end time (start_time + 2 hours)
+        # ============================================
+        end_time_obj = (datetime.combine(timezone.now().date(), time_obj) + timedelta(hours=2)).time()
+
+        # Гарантированно добавляем end_time в очищенные данные
+        # Guaranteed to add end_time to cleaned data
+        cleaned_data["end_time"] = end_time_obj
 
         return cleaned_data
+
+    # ============================================
+    # Сохранение с автоматическим end_time
+    # ============================================
+    # Saving with automatic end_time
+    # ============================================
+    def save(self, commit: bool = True) -> Booking:
+        instance = super().save(commit=False)
+        # Присваиваем вычисленное время окончания экземпляру модели
+        # Assign calculated end time to the model instance
+        instance.end_time = self.cleaned_data.get("end_time")
+
+        if commit:
+            instance.save()
+        return instance

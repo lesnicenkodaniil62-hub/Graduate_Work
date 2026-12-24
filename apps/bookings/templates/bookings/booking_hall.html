@@ -13,6 +13,20 @@
     <h1 class="text-center mb-4" style="color: var(--primary-color);">Бронирование столика</h1>
 
     <!-- ============================================ -->
+    <!-- Сообщения Django -->
+    <!-- ============================================ -->
+    <!-- Django messages -->
+    <!-- ============================================ -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- ============================================ -->
     <!-- Выбор даты -->
     <!-- ============================================ -->
     <!-- Date selection -->
@@ -79,16 +93,21 @@
                                value="{{ default_date }}" min="{{ default_date }}" required>
                     </div>
 
+                    <!-- ============================================ -->
+                    <!-- Выбор времени начала (с data-slot для фильтрации) -->
+                    <!-- ============================================ -->
+                    <!-- Start time selection (with data-slot for filtering) -->
+                    <!-- ============================================ -->
                     <div class="mb-3">
                         <label for="start-time" class="form-label">Время начала:</label>
                         <select name="start_time" id="start-time" class="form-control" required>
                             <option value="">Выберите время</option>
-                            <option value="10:00">10:00 - 12:00</option>
-                            <option value="12:00">12:00 - 14:00</option>
-                            <option value="14:00">14:00 - 16:00</option>
-                            <option value="16:00">16:00 - 18:00</option>
-                            <option value="18:00">18:00 - 20:00</option>
-                            <option value="20:00">20:00 - 22:00</option>
+                            <option value="10:00" data-slot="10:00">10:00 - 12:00</option>
+                            <option value="12:00" data-slot="12:00">12:00 - 14:00</option>
+                            <option value="14:00" data-slot="14:00">14:00 - 16:00</option>
+                            <option value="16:00" data-slot="16:00">16:00 - 18:00</option>
+                            <option value="18:00" data-slot="18:00">18:00 - 20:00</option>
+                            <option value="20:00" data-slot="20:00">20:00 - 22:00</option>
                         </select>
                         <small class="text-muted">Интервал бронирования: 2 часа</small>
                     </div>
@@ -250,12 +269,21 @@
     document.addEventListener('DOMContentLoaded', function() {
         renderHallLayout();
 
-        // Обработчик изменения даты
-        // Date change handler
+        // Обработчик изменения даты на основной странице
+        // Date change handler on main page
         document.getElementById('booking-date').addEventListener('change', function() {
             const selectedDate = this.value;
             document.getElementById('booking-date-modal').value = selectedDate;
             updateAllTablesStatus(selectedDate);
+        });
+
+        // ============================================
+        // Обработчик изменения даты в модальном окне
+        // ============================================
+        // Date change handler in modal
+        // ============================================
+        document.getElementById('booking-date-modal').addEventListener('change', function() {
+            filterPastTimeSlots();
         });
 
         // Первоначальная загрузка статусов
@@ -398,8 +426,58 @@
         document.getElementById('capacity-info').textContent = `Максимум: ${table.capacity} чел.`;
         document.getElementById('guests-count').max = table.capacity;
 
+        // ============================================
+        // Фильтрация прошедших временных слотов
+        // ============================================
+        // Filter past time slots
+        // ============================================
+        filterPastTimeSlots();
+
         const modal = new bootstrap.Modal(document.getElementById('bookingModal'));
         modal.show();
+    }
+
+    // ============================================
+    // Фильтрация прошедших временных слотов для сегодняшней даты
+    // ============================================
+    // Filter past time slots for today's date
+    // ============================================
+    function filterPastTimeSlots() {
+        const selectedDate = document.getElementById('booking-date-modal').value;
+        const today = new Date().toISOString().split('T')[0]; // Формат YYYY-MM-DD / Format YYYY-MM-DD
+        const timeSelect = document.getElementById('start-time');
+        const options = timeSelect.querySelectorAll('option[data-slot]');
+
+        // Получаем текущее время в формате HH:MM
+        // Get current time in HH:MM format
+        const now = new Date();
+        const currentTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+        options.forEach(option => {
+            const slotTime = option.dataset.slot;
+
+            // Если дата — сегодня и время слота <= текущего времени, скрываем
+            // If date is today and slot time <= current time, hide it
+            if (selectedDate === today && slotTime <= currentTime) {
+                option.disabled = true;
+                option.style.display = 'none';
+                option.textContent = `${slotTime} — прошло`;
+            } else {
+                option.disabled = false;
+                option.style.display = '';
+                // Восстанавливаем оригинальный текст
+                // Restore original text
+                const endHour = parseInt(slotTime.split(':')[0]) + 2;
+                option.textContent = `${slotTime} - ${String(endHour).padStart(2, '0')}:00`;
+            }
+        });
+
+        // Сбрасываем выбор, если выбран прошедший слот
+        // Reset selection if past slot is selected
+        const selectedOption = timeSelect.value;
+        if (selectedOption && selectedDate === today && selectedOption <= currentTime) {
+            timeSelect.value = '';
+        }
     }
 </script>
 {% endblock %}

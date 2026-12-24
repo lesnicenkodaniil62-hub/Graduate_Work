@@ -18,6 +18,7 @@ from apps.users.models import CustomUser
 
 from .forms import BookingForm
 from .models import Booking, BookingStatus, Table
+from .tasks import send_booking_cancellation_email, send_booking_confirmation_email
 
 
 # ============================================
@@ -116,6 +117,19 @@ class BookingCreateView(LoginRequiredMixin, CreateView):
                 self.request,
                 f"Бронирование создано! Стол {booking.table.name} " f"на {booking.date} в {booking.start_time}.",
             )
+
+            # ============================================
+            # Запуск асинхронной задачи отправки email
+            # ============================================
+            # Launch asynchronous email sending task
+            # ============================================
+            send_booking_confirmation_email.delay(
+                booking_id=booking.pk,
+                user_email=booking.user.email,
+                table_name=booking.table.name,
+                date=str(booking.date),
+                time=str(booking.start_time),
+            )
         return response
 
     def form_invalid(self, form):
@@ -197,6 +211,18 @@ class BookingCancelView(LoginRequiredMixin, View):
                 booking.status = BookingStatus.CANCELLED
                 booking.save()
                 messages.success(request, "Бронирование успешно отменено.")
+
+                # ============================================
+                # Запуск асинхронной задачи отправки email
+                # ============================================
+                # Launch asynchronous email sending task
+                # ============================================
+                send_booking_cancellation_email.delay(
+                    user_email=booking.user.email,
+                    table_name=booking.table.name,
+                    date=str(booking.date),
+                    time=str(booking.start_time),
+                )
             else:
                 messages.error(request, "Это бронирование нельзя отменить.")
         except Booking.DoesNotExist:
