@@ -17,7 +17,7 @@ from django.views.generic import CreateView, ListView, TemplateView, View
 from apps.users.models import CustomUser
 
 from .forms import BookingForm
-from .models import Booking, BookingStatus, Table
+from .models import Booking, BookingStatus, Table, TableZone
 from .tasks import send_booking_cancellation_email, send_booking_confirmation_email
 
 
@@ -37,9 +37,43 @@ class BookingHallView(LoginRequiredMixin, TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["tables"] = Table.objects.filter(is_active=True)
+        active_tables = Table.objects.filter(is_active=True)
+
+        # Группировка столов по зонам
+        # Grouping tables by zones
+        context["tables_main_hall"] = active_tables.filter(zone=TableZone.MAIN_HALL)
+        context["tables_vip_room"] = active_tables.filter(zone=TableZone.VIP_ROOM)
+        context["tables_terrace"] = active_tables.filter(zone=TableZone.TERRACE)
+
+        context["all_tables"] = active_tables
         context["booking_form"] = BookingForm()
         context["default_date"] = timezone.now().date().isoformat()
+
+        # Статистика по зонам для отображения
+        # Zone statistics for display
+        context["zones"] = [
+            {
+                "key": TableZone.MAIN_HALL,
+                "name": "Основной зал",
+                "icon": "🏛️",
+                "description": "Уютная атмосфера, центральная часть ресторана",
+                "count": context["tables_main_hall"].count(),
+            },
+            {
+                "key": TableZone.VIP_ROOM,
+                "name": "VIP-комната",
+                "icon": "👑",
+                "description": "Приватная зона для особых случаев",
+                "count": context["tables_vip_room"].count(),
+            },
+            {
+                "key": TableZone.TERRACE,
+                "name": "Веранда",
+                "icon": "🌿",
+                "description": "Открытая зона с видом на сад",
+                "count": context["tables_terrace"].count(),
+            },
+        ]
         return context
 
 
@@ -109,13 +143,13 @@ class BookingCreateView(LoginRequiredMixin, CreateView):
         form.instance.user = self.request.user
         response = super().form_valid(form)
 
-        # self.object гарантированно не None после вызова super().form_valid()
-        # self.object is guaranteed to be not None after super().form_valid()
         booking = self.object
         if booking is not None:
             messages.success(
                 self.request,
-                f"Бронирование создано! Стол {booking.table.name} " f"на {booking.date} в {booking.start_time}.",
+                f"Бронирование создано! Стол {booking.table.name} "
+                f"({booking.table.get_zone_display()}) "
+                f"на {booking.date} в {booking.start_time}.",
             )
 
             # ============================================
@@ -126,7 +160,7 @@ class BookingCreateView(LoginRequiredMixin, CreateView):
             send_booking_confirmation_email.delay(
                 booking_id=booking.pk,
                 user_email=booking.user.email,
-                table_name=booking.table.name,
+                table_name=f"{booking.table.name} ({booking.table.get_zone_display()})",
                 date=str(booking.date),
                 time=str(booking.start_time),
             )
@@ -177,8 +211,6 @@ class UserBookingsView(LoginRequiredMixin, ListView):
         Возвращает только бронирования текущего пользователя, отсортированные по дате.
         Returns only the current user's bookings, sorted by date.
         """
-        # Явное приведение типа: LoginRequiredMixin гарантирует аутентификацию
-        # Explicit type casting: LoginRequiredMixin guarantees authentication
         user = cast(CustomUser, self.request.user)
         return Booking.objects.filter(user=user).order_by("-date", "-start_time")
 
@@ -201,8 +233,6 @@ class BookingCancelView(LoginRequiredMixin, View):
         Обработка POST-запроса на отмену брони.
         Handling POST request for booking cancellation.
         """
-        # Явное приведение типа: LoginRequiredMixin гарантирует аутентификацию
-        # Explicit type casting: LoginRequiredMixin guarantees authentication
         user = cast(CustomUser, request.user)
 
         try:
@@ -219,7 +249,7 @@ class BookingCancelView(LoginRequiredMixin, View):
                 # ============================================
                 send_booking_cancellation_email.delay(
                     user_email=booking.user.email,
-                    table_name=booking.table.name,
+                    table_name=f"{booking.table.name} ({booking.table.get_zone_display()})",
                     date=str(booking.date),
                     time=str(booking.start_time),
                 )
