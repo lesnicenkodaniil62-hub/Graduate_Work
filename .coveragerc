@@ -1,0 +1,31 @@
+# ============================================
+# Конфигурация coverage
+# ============================================
+# coverage configuration
+# ============================================
+[run]
+source = apps
+omit =
+    */tests.py
+    */test_*.py
+    */migrations/*
+    */__pycache__/*
+    */management/*
+    */admin.py
+    conftest.py
+    */conftest.py
+    config/*
+    manage.py
+
+[report]
+exclude_lines =
+    pragma: no cover
+    def __repr__
+    if self\.debug
+    raise AssertionError
+    raise NotImplementedError
+    if __name__ == .__main__.:
+    pass
+    raise ImportError
+show_missing = True
+fail_under = 80
