@@ -1,7 +1,7 @@
 <!-- ============================================ -->
-<!-- Базовый шаблон сайта ресторана "Теремок" -->
+<!-- Базовый шаблон проекта Теремок -->
 <!-- ============================================ -->
-<!-- Base template for the "Teremok" restaurant website -->
+<!-- Base template for Teremok project -->
 <!-- ============================================ -->
 {% load static %}
 <!DOCTYPE html>
@@ -9,199 +9,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Теремок — Ресторан русской кухни{% endblock %}</title>
+    <title>{% block title %}Теремок{% endblock %}</title>
 
     <!-- ============================================ -->
     <!-- Подключение Bootstrap CSS -->
     <!-- ============================================ -->
-    <!-- Bootstrap CSS connection -->
+    <!-- Bootstrap CSS CDN -->
     <!-- ============================================ -->
-    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- ============================================ -->
     <!-- Пользовательские стили -->
     <!-- ============================================ -->
     <!-- Custom styles -->
     <!-- ============================================ -->
-    <style>
-        /* ============================================ */
-        /* Цветовая схема "Теремка" */
-        /* ============================================ */
-        /* "Teremok" color scheme */
-        /* ============================================ */
-        :root {
-            --primary-color: #8B4513;      /* Древесный коричневый / Wood brown */
-            --secondary-color: #D2691E;    /* Тёплый оранжевый / Warm orange */
-            --accent-color: #DAA520;       /* Золотой/медовый / Golden/honey */
-            --bg-light: #FFF8DC;           /* Светло-бежевый / Light beige */
-            --bg-dark: #3E2723;            /* Тёмно-коричневый / Dark brown */
-            --text-dark: #2C1810;          /* Тёмный текст / Dark text */
-            --text-light: #FFFFFF;         /* Светлый текст / Light text */
-        }
-
-        body {
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        /* ============================================ */
-        /* Навигационная панель */
-        /* ============================================ */
-        /* Navigation bar */
-        /* ============================================ */
-        .navbar {
-            background-color: var(--bg-dark);
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-
-        .navbar-brand {
-            color: var(--accent-color) !important;
-            font-weight: bold;
-            font-size: 1.5rem;
-        }
-
-        .nav-link {
-            color: var(--text-light) !important;
-            transition: color 0.3s ease;
-        }
-
-        .nav-link:hover {
-            color: var(--accent-color) !important;
-        }
-
-        /* ============================================ */
-        /* Кнопки */
-        /* ============================================ */
-        /* Buttons */
-        /* ============================================ */
-        .btn-primary {
-            background-color: var(--accent-color);
-            border-color: var(--accent-color);
-            color: var(--text-dark);
-            font-weight: 600;
-        }
-
-        .btn-primary:hover {
-            background-color: var(--secondary-color);
-            border-color: var(--secondary-color);
-            color: var(--text-light);
-        }
-
-        /* ============================================ */
-        /* Подвал */
-        /* ============================================ */
-        /* Footer */
-        /* ============================================ */
-        .footer {
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            padding: 2rem 0;
-            margin-top: 3rem;
-        }
-
-        .footer a {
-            color: var(--accent-color);
-            text-decoration: none;
-        }
-
-        .footer a:hover {
-            color: var(--secondary-color);
-        }
-    </style>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
     {% block extra_css %}{% endblock %}
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
+
     <!-- ============================================ -->
-    <!-- Навигационная панель -->
+    <!-- Навигационная панель (Navbar) -->
     <!-- ============================================ -->
     <!-- Navigation bar -->
     <!-- ============================================ -->
-    <nav class="navbar navbar-expand-lg navbar-dark">
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #5D4037;">
         <div class="container">
-            <a class="navbar-brand" href="{% url 'core:index' %}">🏰 Теремок</a>
+            <!-- ============================================ -->
+            <!-- Логотип / Эмблема ресторана (SVG) -->
+            <!-- ============================================ -->
+            <!-- Restaurant logo / emblem (SVG) -->
+            <!-- ============================================ -->
+            <a class="navbar-brand d-flex align-items-center" href="{% url 'core:index' %}">
+                <img src="{% static 'img/logo.svg' %}" alt="Теремок" width="100" height="100" class="me-2">
+                <span class="fw-bold fs-4" style="color: #F5DEB3;">Теремок</span>
+            </a>
+
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
+
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'core:index' %}">Главная</a>
+                        <a class="nav-link" href="{% url 'core:index' %}">🏠 Главная</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'core:about' %}">О ресторане</a>
+                        <a class="nav-link" href="{% url 'core:about' %}">📖 О ресторане</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'bookings:booking_hall' %}">Бронирование</a>
-                    </li>
-
-                    <!-- ============================================ -->
-                    <!-- Блок авторизации -->
-                    <!-- ============================================ -->
-                    <!-- Authorization block -->
-                    <!-- ============================================ -->
                     {% if user.is_authenticated %}
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'users:profile' %}">
-                                <i class="bi bi-person-circle"></i> {{ user.first_name|default:user.email }}
-                            </a>
+                            <a class="nav-link" href="{% url 'bookings:booking_hall' %}">📅 Забронировать</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'users:logout' %}">Выйти</a>
+                            <a class="nav-link" href="{% url 'bookings:my_bookings' %}">📋 Мои брони</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'users:profile' %}">👤 Кабинет</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'users:logout' %}">🚪 Выход</a>
                         </li>
                     {% else %}
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'users:login' %}">Войти</a>
+                            <a class="nav-link" href="{% url 'users:login' %}">🔑 Вход</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'users:register' %}">Регистрация</a>
+                            <a class="nav-link" href="{% url 'users:register' %}">📝 Регистрация</a>
                         </li>
                     {% endif %}
-                    </ul>
+                </ul>
             </div>
         </div>
     </nav>
 
     <!-- ============================================ -->
-    <!-- Основное содержимое -->
+    <!-- Основной контент страницы -->
     <!-- ============================================ -->
-    <!-- Main content -->
+    <!-- Main page content -->
     <!-- ============================================ -->
-    <main class="container my-5">
-        {% block content %}
-        <!-- Здесь будет контент дочерних шаблонов / Child templates content goes here -->
-        {% endblock %}
+    <main class="flex-grow-1">
+        <div class="container my-4">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            {% block content %}
+            {% endblock %}
+        </div>
     </main>
 
     <!-- ============================================ -->
-    <!-- Подвал -->
+    <!-- Подвал (Footer) -->
     <!-- ============================================ -->
     <!-- Footer -->
     <!-- ============================================ -->
-    <footer class="footer">
-        <div class="container text-center">
-            <p>&copy; 2026 Ресторан "Теремок". Все права защищены.</p>
-            <p>
-                <a href="#">Политика конфиденциальности</a> |
-                <a href="#">Условия использования</a>
-            </p>
+    <footer class="text-white text-center py-3 mt-auto" style="background-color: #5D4037;">
+        <div class="container">
+            <p class="mb-0"> © 2026 Ресторан "Теремок". Все права защищены.</p>
         </div>
     </footer>
 
     <!-- ============================================ -->
     <!-- Подключение Bootstrap JS -->
     <!-- ============================================ -->
-    <!-- Bootstrap JS connection -->
+    <!-- Bootstrap JS CDN -->
     <!-- ============================================ -->
-    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
-
-    <!-- ============================================ -->
-    <!-- Подключение маски для телефона -->
-    <!-- ============================================ -->
-    <!-- Phone mask connection -->
-    <!-- ============================================ -->
-    <script src="{% static 'js/phone-mask.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     {% block extra_js %}{% endblock %}
 </body>

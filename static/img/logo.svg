@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================ -->
+<!-- Эмблема ресторана "Теремок" -->
+<!-- ============================================ -->
+<!-- Emblem of the "Teremok" restaurant -->
+<!-- ============================================ -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+    <defs>
+        <!-- Градиент для фона -->
+        <radialGradient id="bgGradient" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" style="stop-color:#FFF5E6;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#F5DEB3;stop-opacity:1" />
+        </radialGradient>
+        <!-- Градиент для крыши -->
+        <linearGradient id="roofGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#D4A574;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#8B4513;stop-opacity:1" />
+        </linearGradient>
+        <!-- Градиент для стен -->
+        <linearGradient id="wallGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#F5DEB3;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#DEB887;stop-opacity:1" />
+        </linearGradient>
+    </defs>
+
+    <!-- Внешний круг (золотая кайма) -->
+    <circle cx="100" cy="100" r="95" fill="url(#bgGradient)" stroke="#D4A574" stroke-width="4"/>
+    <circle cx="100" cy="100" r="88" fill="none" stroke="#8B4513" stroke-width="1.5"/>
+
+    <!-- Основание терема -->
+    <rect x="55" y="120" width="90" height="40" fill="url(#wallGradient)" stroke="#8B4513" stroke-width="1.5"/>
+
+    <!-- Декоративная полоса на стенах -->
+    <rect x="55" y="120" width="90" height="5" fill="#D4A574"/>
+    <rect x="55" y="155" width="90" height="5" fill="#D4A574"/>
+
+    <!-- Окна (3 штуки) -->
+    <rect x="68" y="132" width="12" height="18" rx="6" fill="#87CEEB" stroke="#8B4513" stroke-width="1"/>
+    <rect x="94" y="132" width="12" height="18" rx="6" fill="#87CEEB" stroke="#8B4513" stroke-width="1"/>
+    <rect x="120" y="132" width="12" height="18" rx="6" fill="#87CEEB" stroke="#8B4513" stroke-width="1"/>
+
+    <!-- Дверь -->
+    <rect x="92" y="145" width="16" height="15" rx="8" fill="#8B4513" stroke="#654321" stroke-width="1"/>
+    <circle cx="104" cy="152" r="1" fill="#D4A574"/>
+
+    <!-- Средняя крыша (шатровая) -->
+    <polygon points="50,120 100,75 150,120" fill="url(#roofGradient)" stroke="#654321" stroke-width="1.5"/>
+
+    <!-- Декор на крыше (кокошники) -->
+    <path d="M 70 105 Q 75 95 80 105" fill="none" stroke="#D4A574" stroke-width="2"/>
+    <path d="M 90 95 Q 100 80 110 95" fill="none" stroke="#D4A574" stroke-width="2"/>
+    <path d="M 120 105 Q 125 95 130 105" fill="none" stroke="#D4A574" stroke-width="2"/>
+
+    <!-- Центральная башня -->
+    <rect x="85" y="55" width="30" height="25" fill="url(#wallGradient)" stroke="#8B4513" stroke-width="1.5"/>
+    <rect x="85" y="55" width="30" height="4" fill="#D4A574"/>
+
+    <!-- Окно башни -->
+    <rect x="95" y="63" width="10" height="12" rx="5" fill="#87CEEB" stroke="#8B4513" stroke-width="1"/>
+
+    <!-- Шатёр башни -->
+    <polygon points="80,55 100,30 120,55" fill="url(#roofGradient)" stroke="#654321" stroke-width="1.5"/>
+
+    <!-- Купол с крестом -->
+    <ellipse cx="100" cy="30" rx="6" ry="4" fill="#D4A574" stroke="#8B4513" stroke-width="1"/>
+    <line x1="100" y1="26" x2="100" y2="18" stroke="#8B4513" stroke-width="1.5"/>
+    <line x1="97" y1="21" x2="103" y2="21" stroke="#8B4513" stroke-width="1.5"/>
+
+    <!-- Флажок -->
+    <polygon points="100,18 108,20 100,22" fill="#A0522D"/>
+
+    <!-- Декоративные элементы по кругу -->
+    <circle cx="100" cy="175" r="2" fill="#D4A574"/>
+    <circle cx="30" cy="100" r="2" fill="#D4A574"/>
+    <circle cx="170" cy="100" r="2" fill="#D4A574"/>
+
+    <!-- Текст "ТЕРЕМОК" по нижнему краю -->
+    <text x="100" y="185" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#8B4513" text-anchor="middle" letter-spacing="2">ТЕРЕМОК</text>
+</svg>
